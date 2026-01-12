@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
+import CropRecommendationForm from "@/components/CropRecommendationForm";
 import MSPSection from "@/components/MSPSection";
 import SchemesSection from "@/components/SchemesSection";
 import Footer from "@/components/Footer";
@@ -11,6 +12,7 @@ const Index = () => {
       <Navbar />
       <Hero />
       <Services />
+      <CropRecommendationForm />
       <MSPSection />
       <SchemesSection />
       <Footer />
