@@ -1,14 +1,17 @@
 import { TrendingUp, Calendar, IndianRupee } from "lucide-react";
 import { Button } from "./ui/button";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const MSPSection = () => {
+  const { t } = useLanguage();
+
   const mspData = [
-    { crop: "गेहूं", price: "₹2,275", unit: "प्रति क्विंटल", change: "+5.3%" },
-    { crop: "धान (सामान्य)", price: "₹2,183", unit: "प्रति क्विंटल", change: "+7.0%" },
-    { crop: "मक्का", price: "₹2,090", unit: "प्रति क्विंटल", change: "+6.2%" },
-    { crop: "चना", price: "₹5,440", unit: "प्रति क्विंटल", change: "+4.5%" },
-    { crop: "सरसों", price: "₹5,650", unit: "प्रति क्विंटल", change: "+8.1%" },
-    { crop: "सोयाबीन", price: "₹4,600", unit: "प्रति क्विंटल", change: "+5.8%" },
+    { cropKey: "msp.wheat", price: "₹2,275", change: "+5.3%" },
+    { cropKey: "msp.paddy", price: "₹2,183", change: "+7.0%" },
+    { cropKey: "msp.maize", price: "₹2,090", change: "+6.2%" },
+    { cropKey: "msp.gram", price: "₹5,440", change: "+4.5%" },
+    { cropKey: "msp.mustard", price: "₹5,650", change: "+8.1%" },
+    { cropKey: "msp.soybean", price: "₹4,600", change: "+5.8%" },
   ];
 
   return (
@@ -19,41 +22,40 @@ const MSPSection = () => {
           <div className="animate-fade-in">
             <span className="inline-block px-4 py-1.5 rounded-full bg-secondary/20 text-secondary-foreground text-sm font-medium mb-4">
               <IndianRupee className="inline h-4 w-4 mr-1" />
-              MSP दरें 2025-26
+              {t("msp.badge")}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-              न्यूनतम समर्थन मूल्य <span className="text-primary">(MSP)</span>
+              {t("msp.title1")} <span className="text-primary">{t("msp.title2")}</span>
             </h2>
             <p className="text-muted-foreground text-lg mb-8">
-              सरकार द्वारा घोषित ताजा MSP दरें देखें। यह सुनिश्चित करता है कि किसानों को 
-              उनकी फसल का उचित मूल्य मिले।
+              {t("msp.subtitle")}
             </p>
 
             <div className="flex items-center gap-6 mb-8">
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Calendar className="h-5 w-5 text-primary" />
-                <span>अपडेटेड: जनवरी 2026</span>
+                <span>{t("msp.updated")}</span>
               </div>
               <div className="flex items-center gap-2 text-muted-foreground">
                 <TrendingUp className="h-5 w-5 text-primary" />
-                <span>रबी सीजन</span>
+                <span>{t("msp.season")}</span>
               </div>
             </div>
 
             <Button size="lg" className="font-semibold">
-              सभी फसलों की MSP देखें
+              {t("msp.viewAll")}
             </Button>
           </div>
 
           {/* Right - MSP Table */}
           <div className="bg-background rounded-2xl border border-border card-shadow overflow-hidden animate-fade-in" style={{ animationDelay: "0.2s" }}>
             <div className="p-6 border-b border-border bg-muted/50">
-              <h3 className="font-bold text-foreground text-lg">प्रमुख फसलों की MSP</h3>
+              <h3 className="font-bold text-foreground text-lg">{t("msp.tableTitle")}</h3>
             </div>
             <div className="divide-y divide-border">
               {mspData.map((item, index) => (
                 <div 
-                  key={item.crop}
+                  key={item.cropKey}
                   className="flex items-center justify-between p-4 hover:bg-muted/30 transition-colors"
                 >
                   <div className="flex items-center gap-4">
@@ -61,8 +63,8 @@ const MSPSection = () => {
                       {index + 1}
                     </span>
                     <div>
-                      <p className="font-semibold text-foreground">{item.crop}</p>
-                      <p className="text-sm text-muted-foreground">{item.unit}</p>
+                      <p className="font-semibold text-foreground">{t(item.cropKey)}</p>
+                      <p className="text-sm text-muted-foreground">{t("msp.perQuintal")}</p>
                     </div>
                   </div>
                   <div className="text-right">

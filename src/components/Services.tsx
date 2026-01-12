@@ -1,41 +1,44 @@
 import { Sprout, Bug, IndianRupee } from "lucide-react";
 import ServiceCard from "./ServiceCard";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Services = () => {
+  const { t } = useLanguage();
+
   const services = [
     {
       icon: Sprout,
-      title: "फसल सिफारिश",
-      description: "अपनी मिट्टी, जलवायु और क्षेत्र के अनुसार सबसे अच्छी फसल की सिफारिश पाएं।",
+      title: t("services.crop.title"),
+      description: t("services.crop.desc"),
       features: [
-        "मिट्टी परीक्षण आधारित सुझाव",
-        "मौसम अनुसार फसल चयन",
-        "उपज अनुमान और लाभ कैलकुलेटर",
-        "बीज और खाद की जानकारी"
+        t("services.crop.f1"),
+        t("services.crop.f2"),
+        t("services.crop.f3"),
+        t("services.crop.f4"),
       ],
       variant: "default" as const
     },
     {
       icon: Bug,
-      title: "फसल रोग पहचान",
-      description: "फोटो अपलोड करें और तुरंत जानें कि आपकी फसल को क्या बीमारी है और उसका इलाज क्या है।",
+      title: t("services.disease.title"),
+      description: t("services.disease.desc"),
       features: [
-        "AI आधारित रोग पहचान",
-        "तुरंत उपचार सुझाव",
-        "कीटनाशक और दवाइयों की जानकारी",
-        "रोकथाम के टिप्स"
+        t("services.disease.f1"),
+        t("services.disease.f2"),
+        t("services.disease.f3"),
+        t("services.disease.f4"),
       ],
       variant: "featured" as const
     },
     {
       icon: IndianRupee,
-      title: "MSP और सरकारी योजनाएं",
-      description: "न्यूनतम समर्थन मूल्य और सभी सरकारी योजनाओं की ताजा जानकारी एक जगह पाएं।",
+      title: t("services.msp.title"),
+      description: t("services.msp.desc"),
       features: [
-        "ताजा MSP दरें",
-        "PM-KISAN योजना",
-        "फसल बीमा योजना",
-        "सब्सिडी और अनुदान"
+        t("services.msp.f1"),
+        t("services.msp.f2"),
+        t("services.msp.f3"),
+        t("services.msp.f4"),
       ],
       variant: "default" as const
     }
@@ -47,13 +50,13 @@ const Services = () => {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            हमारी सेवाएं
+            {t("services.badge")}
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            किसानों के लिए <span className="text-primary">तीन प्रमुख सेवाएं</span>
+            {t("services.title1")} <span className="text-primary">{t("services.title2")}</span>
           </h2>
           <p className="text-muted-foreground text-lg">
-            आधुनिक तकनीक का उपयोग करके अपनी खेती को और भी बेहतर बनाएं
+            {t("services.subtitle")}
           </p>
         </div>
 
@@ -61,7 +64,7 @@ const Services = () => {
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {services.map((service, index) => (
             <ServiceCard
-              key={service.title}
+              key={index}
               icon={service.icon}
               title={service.title}
               description={service.description}
