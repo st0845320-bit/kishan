@@ -1,6 +1,7 @@
 import { LucideIcon } from "lucide-react";
 import { Button } from "./ui/button";
 import { ArrowRight } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface ServiceCardProps {
   icon: LucideIcon;
@@ -19,6 +20,7 @@ const ServiceCard = ({
   variant = "default",
   delay = "0s"
 }: ServiceCardProps) => {
+  const { t } = useLanguage();
   const isFeatured = variant === "featured";
 
   return (
@@ -77,14 +79,14 @@ const ServiceCard = ({
         `}
         variant={isFeatured ? "secondary" : "default"}
       >
-        जानकारी देखें
+        {t("services.viewInfo")}
         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
       </Button>
 
       {/* Featured Badge */}
       {isFeatured && (
         <div className="absolute -top-3 right-6 px-4 py-1 gold-gradient text-secondary-foreground text-sm font-semibold rounded-full">
-          लोकप्रिय
+          {t("services.popular")}
         </div>
       )}
     </div>

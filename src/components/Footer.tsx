@@ -1,18 +1,21 @@
 import { Sprout, Phone, Mail, MapPin } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Footer = () => {
+  const { t } = useLanguage();
+
   const quickLinks = [
-    { name: "फसल सिफारिश", href: "#" },
-    { name: "रोग पहचान", href: "#" },
-    { name: "MSP दरें", href: "#" },
-    { name: "सरकारी योजनाएं", href: "#" },
+    { nameKey: "footer.cropRec", href: "#" },
+    { nameKey: "footer.diseaseId", href: "#" },
+    { nameKey: "footer.mspRates", href: "#" },
+    { nameKey: "footer.govtSchemes", href: "#" },
   ];
 
   const resources = [
-    { name: "खेती गाइड", href: "#" },
-    { name: "मौसम जानकारी", href: "#" },
-    { name: "बाजार भाव", href: "#" },
-    { name: "FAQ", href: "#" },
+    { nameKey: "footer.farmingGuide", href: "#" },
+    { nameKey: "footer.weather", href: "#" },
+    { nameKey: "footer.marketRates", href: "#" },
+    { nameKey: "footer.faq", href: "#" },
   ];
 
   return (
@@ -26,11 +29,11 @@ const Footer = () => {
                 <Sprout className="h-6 w-6 text-primary-foreground" />
               </div>
               <span className="text-xl font-bold">
-                किसान <span className="text-secondary">सहायक</span>
+                {t("brand.name")} <span className="text-secondary">{t("brand.tagline")}</span>
               </span>
             </div>
             <p className="text-primary-foreground/70 mb-6">
-              भारतीय किसानों के लिए आधुनिक तकनीक का साथी। सही जानकारी, सही समय पर।
+              {t("footer.tagline")}
             </p>
             <div className="flex gap-4">
               <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary transition-colors">
@@ -44,12 +47,12 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-bold text-lg mb-4">त्वरित लिंक</h4>
+            <h4 className="font-bold text-lg mb-4">{t("footer.quickLinks")}</h4>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
-                <li key={link.name}>
+                <li key={link.nameKey}>
                   <a href={link.href} className="text-primary-foreground/70 hover:text-secondary transition-colors">
-                    {link.name}
+                    {t(link.nameKey)}
                   </a>
                 </li>
               ))}
@@ -58,12 +61,12 @@ const Footer = () => {
 
           {/* Resources */}
           <div>
-            <h4 className="font-bold text-lg mb-4">संसाधन</h4>
+            <h4 className="font-bold text-lg mb-4">{t("footer.resources")}</h4>
             <ul className="space-y-3">
               {resources.map((link) => (
-                <li key={link.name}>
+                <li key={link.nameKey}>
                   <a href={link.href} className="text-primary-foreground/70 hover:text-secondary transition-colors">
-                    {link.name}
+                    {t(link.nameKey)}
                   </a>
                 </li>
               ))}
@@ -72,27 +75,27 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h4 className="font-bold text-lg mb-4">संपर्क करें</h4>
+            <h4 className="font-bold text-lg mb-4">{t("footer.contact")}</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Phone className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-primary-foreground/70">हेल्पलाइन</p>
+                  <p className="text-primary-foreground/70">{t("footer.helpline")}</p>
                   <p className="font-medium">1800-180-1551</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-primary-foreground/70">ईमेल</p>
+                  <p className="text-primary-foreground/70">{t("footer.email")}</p>
                   <p className="font-medium">help@kisansahayak.in</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-primary-foreground/70">पता</p>
-                  <p className="font-medium">कृषि भवन, नई दिल्ली</p>
+                  <p className="text-primary-foreground/70">{t("footer.address")}</p>
+                  <p className="font-medium">{t("footer.addressValue")}</p>
                 </div>
               </li>
             </ul>
@@ -102,14 +105,14 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-primary-foreground/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-primary-foreground/60 text-sm">
-            © 2026 किसान सहायक. सर्वाधिकार सुरक्षित।
+            {t("footer.copyright")}
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-primary-foreground/60 text-sm hover:text-secondary transition-colors">
-              गोपनीयता नीति
+              {t("footer.privacy")}
             </a>
             <a href="#" className="text-primary-foreground/60 text-sm hover:text-secondary transition-colors">
-              नियम और शर्तें
+              {t("footer.terms")}
             </a>
           </div>
         </div>
