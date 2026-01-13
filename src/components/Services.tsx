@@ -16,7 +16,8 @@ const Services = () => {
         t("services.crop.f3"),
         t("services.crop.f4"),
       ],
-      variant: "default" as const
+      variant: "default" as const,
+      targetSection: "crop-recommendation"
     },
     {
       icon: Bug,
@@ -28,7 +29,8 @@ const Services = () => {
         t("services.disease.f3"),
         t("services.disease.f4"),
       ],
-      variant: "featured" as const
+      variant: "featured" as const,
+      targetSection: "disease-detection"
     },
     {
       icon: IndianRupee,
@@ -40,7 +42,8 @@ const Services = () => {
         t("services.msp.f3"),
         t("services.msp.f4"),
       ],
-      variant: "default" as const
+      variant: "default" as const,
+      targetSection: "msp"
     }
   ];
 
@@ -71,6 +74,7 @@ const Services = () => {
               features={service.features}
               variant={service.variant}
               delay={`${0.1 + index * 0.1}s`}
+              targetSection={service.targetSection}
             />
           ))}
         </div>

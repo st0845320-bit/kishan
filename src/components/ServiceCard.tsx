@@ -10,6 +10,7 @@ interface ServiceCardProps {
   features: string[];
   variant?: "default" | "featured";
   delay?: string;
+  targetSection?: string;
 }
 
 const ServiceCard = ({ 
@@ -18,10 +19,20 @@ const ServiceCard = ({
   description, 
   features, 
   variant = "default",
-  delay = "0s"
+  delay = "0s",
+  targetSection
 }: ServiceCardProps) => {
   const { t } = useLanguage();
   const isFeatured = variant === "featured";
+
+  const handleClick = () => {
+    if (targetSection) {
+      const element = document.getElementById(targetSection);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
 
   return (
     <div 
@@ -78,6 +89,7 @@ const ServiceCard = ({
           }
         `}
         variant={isFeatured ? "secondary" : "default"}
+        onClick={handleClick}
       >
         {t("services.viewInfo")}
         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
