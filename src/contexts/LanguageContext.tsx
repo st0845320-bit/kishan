@@ -105,6 +105,21 @@ export const translations: Translations = {
   "schemes.kcc.b2": { hi: "₹3 लाख तक ऋण", en: "Loan up to ₹3 lakh" },
   "schemes.kcc.b3": { hi: "सरल प्रक्रिया", en: "Simple process" },
 
+  // Disease Detection
+  "disease.badge": { hi: "AI-Powered Disease Detection", en: "AI-Powered Disease Detection" },
+  "disease.title1": { hi: "फसल रोग", en: "Crop Disease" },
+  "disease.title2": { hi: "पहचान प्रणाली", en: "Detection System" },
+  "disease.subtitle": { hi: "अपनी फसल की तस्वीर अपलोड करें और AI की मदद से तुरंत बीमारी की पहचान और उपचार पाएं", en: "Upload your crop photo and get instant disease identification and treatment with AI assistance" },
+  "disease.uploadTitle": { hi: "तस्वीर अपलोड करें", en: "Upload Image" },
+  "disease.uploadDesc": { hi: "अपनी फसल की प्रभावित पत्तियों या पौधे की तस्वीर अपलोड करें", en: "Upload a photo of affected leaves or plant parts" },
+  "disease.selectImage": { hi: "तस्वीर चुनें", en: "Select Image" },
+  "disease.formats": { hi: "समर्थित प्रारूप: JPG, PNG, WEBP (अधिकतम 10MB)", en: "Supported formats: JPG, PNG, WEBP (max 10MB)" },
+  "disease.analyzing": { hi: "विश्लेषण हो रहा है...", en: "Analyzing..." },
+  "disease.analyzeButton": { hi: "बीमारी की पहचान करें", en: "Detect Disease" },
+  "disease.resultTitle": { hi: "विश्लेषण परिणाम", en: "Analysis Result" },
+  "disease.disclaimer": { hi: "यह AI आधारित सुझाव है। गंभीर समस्याओं के लिए कृपया कृषि विशेषज्ञ से सलाह लें।", en: "This is an AI-based suggestion. For serious issues, please consult an agricultural expert." },
+  "disease.analyzeAnother": { hi: "दूसरी तस्वीर का विश्लेषण करें", en: "Analyze Another Image" },
+
   // Footer
   "footer.tagline": { hi: "भारतीय किसानों के लिए आधुनिक तकनीक का साथी। सही जानकारी, सही समय पर।", en: "A modern technology companion for Indian farmers. Right information, right time." },
   "footer.quickLinks": { hi: "त्वरित लिंक", en: "Quick Links" },
