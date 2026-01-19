@@ -5,6 +5,15 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+// Allowed languages for validation
+const ALLOWED_LANGUAGES = ['en', 'hi'];
+
+// Maximum image size in bytes (10MB, accounting for base64 overhead ~37%)
+const MAX_BASE64_SIZE = 10 * 1024 * 1024 * 1.37;
+
+// Valid image format regex for data URI
+const VALID_IMAGE_FORMAT = /^data:image\/(jpeg|jpg|png|webp|gif);base64,/i;
+
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
@@ -13,6 +22,7 @@ serve(async (req) => {
   try {
     const { imageBase64, language } = await req.json();
     
+    // Validate imageBase64 exists
     if (!imageBase64) {
       return new Response(
         JSON.stringify({ error: 'Image is required' }),
@@ -20,16 +30,43 @@ serve(async (req) => {
       );
     }
 
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    if (!LOVABLE_API_KEY) {
-      console.error('LOVABLE_API_KEY is not configured');
+    // Validate imageBase64 is a string
+    if (typeof imageBase64 !== 'string') {
       return new Response(
-        JSON.stringify({ error: 'AI service not configured' }),
-        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: 'Invalid image format' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    const isHindi = language === 'hi';
+    // Validate image size (server-side check)
+    if (imageBase64.length > MAX_BASE64_SIZE) {
+      return new Response(
+        JSON.stringify({ error: 'Image too large. Maximum size is 10MB.' }),
+        { status: 413, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Validate image format if it's a data URI
+    if (imageBase64.startsWith('data:') && !VALID_IMAGE_FORMAT.test(imageBase64)) {
+      return new Response(
+        JSON.stringify({ error: 'Invalid image format. Supported formats: JPEG, PNG, WebP, GIF.' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Validate language parameter
+    const validatedLanguage = language && ALLOWED_LANGUAGES.includes(language) ? language : 'en';
+
+    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+    if (!LOVABLE_API_KEY) {
+      console.error('Configuration error: API key missing');
+      return new Response(
+        JSON.stringify({ error: 'Service temporarily unavailable. Please try again later.' }),
+        { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const isHindi = validatedLanguage === 'hi';
     
     const systemPrompt = isHindi 
       ? `आप एक कृषि विशेषज्ञ हैं जो पौधों की बीमारियों का पता लगाने में माहिर हैं। दी गई तस्वीर का विश्लेषण करें और निम्नलिखित जानकारी हिंदी में प्रदान करें:
@@ -63,7 +100,7 @@ If the image doesn't show a plant or disease, please indicate that this is not a
 
 Important: Always respond in English.`;
 
-    console.log('Calling Lovable AI for disease detection...');
+    console.log('Processing disease detection request...');
     
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
@@ -98,7 +135,7 @@ Important: Always respond in English.`;
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error('AI gateway error:', response.status, errorText);
+      console.error('AI service error:', response.status, errorText);
       
       if (response.status === 429) {
         return new Response(
@@ -108,13 +145,13 @@ Important: Always respond in English.`;
       }
       if (response.status === 402) {
         return new Response(
-          JSON.stringify({ error: isHindi ? 'AI सेवा क्रेडिट समाप्त। कृपया बाद में पुनः प्रयास करें।' : 'AI service credits exhausted. Please try again later.' }),
-          { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          JSON.stringify({ error: isHindi ? 'सेवा अस्थायी रूप से अनुपलब्ध है। कृपया बाद में पुनः प्रयास करें।' : 'Service temporarily unavailable. Please try again later.' }),
+          { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
       
       return new Response(
-        JSON.stringify({ error: 'AI analysis failed' }),
+        JSON.stringify({ error: isHindi ? 'विश्लेषण विफल। कृपया पुनः प्रयास करें।' : 'Analysis failed. Please try again.' }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
@@ -123,14 +160,14 @@ Important: Always respond in English.`;
     const analysis = data.choices?.[0]?.message?.content;
 
     if (!analysis) {
-      console.error('No analysis in response:', data);
+      console.error('Empty analysis response received');
       return new Response(
-        JSON.stringify({ error: 'No analysis received' }),
+        JSON.stringify({ error: isHindi ? 'विश्लेषण प्राप्त नहीं हुआ। कृपया पुनः प्रयास करें।' : 'Could not analyze the image. Please try again.' }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    console.log('Disease detection successful');
+    console.log('Disease detection completed successfully');
     
     return new Response(
       JSON.stringify({ analysis }),
@@ -138,9 +175,9 @@ Important: Always respond in English.`;
     );
 
   } catch (error) {
-    console.error('Error in detect-disease function:', error);
+    console.error('Unexpected error:', error instanceof Error ? error.message : 'Unknown error');
     return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : 'Unknown error' }),
+      JSON.stringify({ error: 'An unexpected error occurred. Please try again.' }),
       { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
   }
